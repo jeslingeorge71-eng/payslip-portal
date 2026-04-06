@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeslin George - Payslip Portal</title>
+    <meta name="description" content="Access your monthly payslips">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        natwest: {
+                            purple: '#4a2388',
+                            blue: '#00a3e0',
+                            dark: '#1a1a1a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .payslip {
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <header class="bg-natwest-purple text-white">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/NatWest.svg/1200px-NatWest.svg.png" alt="NatWest Logo" class="h-8">
+                <h1 class="text-xl font-bold">Payslip Portal</h1>
+            </div>
+            <div class="text-sm">
+                <span id="current-date" class="font-medium"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-natwest-dark mb-2">Welcome, Jeslin George</h2>
+            <p class="text-gray-600">Your payslips are available below for download</p>
+        </div>
+
+        <div id="payslips-container" class="grid grid-cols-1 gap-6"></div>
+    </main>
+
+    <footer class="bg-natwest-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/NatWest.svg/1200px-NatWest.svg.png" alt="NatWest Logo" class="h-6">
+                </div>
+                <div class="text-sm text-gray-300 text-center md:text-right">
+                    <p>NatWest, Spinningfields Square, Quay Street, Manchester M3 3LY</p>
+                    <p>Tel: 0345 788 8444</p>
+                    <p class="mt-2">© 2024 NatWest Group. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data layer
+        const employeeDetails = {
+            name: "Jeslin George",
+            reference: "GEO159 - George, Jeslin",
+            taxCode: "1257L",
+            niNumber: "SN-14-83-41-B",
+            niCode: "M",
+            residence: "M J George, 27 Earlsfield Drive, Rise Park, Nottingham, NG55BQ"
+        };
+
+        const companyDetails = {
+            name: "NatWest",
+            address: "Spinningfields Square, Quay Street, Manchester, M3 3LY",
+            phone: "0345 788 8444"
+        };
+
+        const payslips = [
+            {
+                id: 1,
+                date: "06 February 2024",
+                period: "01 January 2024 - 31 January 2024",
+                grossPay: 1785.38,
+                deductions: {
+                    nationalInsurance: 157.49
+                },
+                netPay: 1785.38 - 157.49
+            },
+            {
+                id: 2,
+                date: "06 March 2024",
+                period: "01 February 2024 - 29 February 2024",
+                grossPay: 1785.38,
+                deductions: {
+                    nationalInsurance: 157.49
+                },
+                netPay: 1785.38 - 157.49
+            },
+            {
+                id: 3,
+                date: "03 April 2024",
+                period: "01 March 2024 - 31 March 2024",
+                grossPay: 1785.38,
+                deductions: {
+                    nationalInsurance: 157.49
+                },
+                netPay: 1785.38 - 157.49
+            }
+        ];
+
+        // Reusable render functions
+        function formatCurrency(amount) {
+            return "£" + amount.toFixed(2);
+        }
+
+        function renderPayslip(payslip) {
+            return `
+                <div class="payslip bg-white rounded-lg overflow-hidden">
+                    <div class="bg-natwest-purple text-white px-6 py-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg">Payslip</h3>
+                            <span class="text-sm">${payslip.date}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                            <div>
+                                <h4 class="font-bold text-natwest-dark mb-2">Employee Details</h4>
+                                <p class="text-sm mb-1">${employeeDetails.name}</p>
+                                <p class="text-sm mb-1">${employeeDetails.reference}</p>
+                                <p class="text-sm mb-1">Tax Code: ${employeeDetails.taxCode}</p>
+                                <p class="text-sm mb-1">NI Number: ${employeeDetails.niNumber}</p>
+                                <p class="text-sm mb-1">NI Code: ${employeeDetails.niCode}</p>
+                                <p class="text-sm">${employeeDetails.residence}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-natwest-dark mb-2">Employer Details</h4>
+                                <p class="text-sm mb-1">${companyDetails.name}</p>
+                                <p class="text-sm mb-1">${companyDetails.address}</p>
+                                <p class="text-sm">${companyDetails.phone}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold text-natwest-dark mb-2">Payment Period</h4>
+                            <p class="text-sm">${payslip.period}</p>
+                        </div>
+                        
+                        <div class="border-t border-b border-gray-200 py-4 mb-6">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Gross Pay:</span>
+                                <span>${formatCurrency(payslip.grossPay)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">Deductions:</span>
+                                <span>-${formatCurrency(payslip.deductions.nationalInsurance)}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center bg-gray-50 px-4 py-3 rounded">
+                            <span class="font-bold text-natwest-dark">Net Pay:</span>
+                            <span class="font-bold text-lg">${formatCurrency(payslip.netPay)}</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-6 py-3 flex justify-end">
+                        <button class="bg-natwest-blue text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors download-btn" data-id="${payslip.id}">
+                            <i class="fas fa-download mr-2"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllPayslips() {
+            return payslips.map(payslip => renderPayslip(payslip)).join("");
+        }
+
+        // Initial rendering
+        document.getElementById("payslips-container").innerHTML = renderAllPayslips();
+        
+        // Set current date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").textContent = new Date().toLocaleDateString('en-GB', options);
+        
+        // Event handling for download buttons
+        document.addEventListener("click", function(e) {
+            if (e.target.classList.contains("download-btn") || e.target.closest(".download-btn")) {
+                const btn = e.target.classList.contains("download-btn") ? e.target : e.target.closest(".download-btn");
+                const payslipId = btn.getAttribute("data-id");
+                alert(`Downloading payslip #${payslipId} (simulated action)`);
+            }
+        });
+    </script>
+</body>
+</html>
